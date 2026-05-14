@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LynxLogic Technologies</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --navy: #1d2b5f;
+      --navy-2: #15224f;
+      --navy-3: #0a102c;
+      --deep: #050817;
+      --pink: #e91e8f;
+      --pink-2: #ff4eb0;
+      --ice: #f6f8ff;
+      --white: #ffffff;
+      --text: #101828;
+      --muted: #667085;
+      --line: rgba(29, 43, 95, 0.14);
+      --glow: rgba(233, 30, 143, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Inter", sans-serif;
+      background: var(--deep);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .ll-page {
+      width: 100%;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .ll-wrap {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+
+    .ll-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(29, 43, 95, 0.12);
+    }
+
+    .ll-nav {
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .ll-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .ll-brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      animation: lynxBlink 4.5s ease-in-out infinite;
+    }
+
+    @keyframes lynxBlink {
+      0%, 92%, 100% {
+        filter: drop-shadow(0 0 0 rgba(233, 30, 143, 0));
+        transform: scale(1);
+      }
+
+      95% {
+        filter: drop-shadow(0 0 14px rgba(233, 30, 143, 0.75));
+        transform: scale(1.06);
+      }
+    }
+
+    .ll-brand-text {
+      line-height: 0.95;
+    }
+
+    .ll-brand-name {
+      display: block;
+      color: var(--navy);
+      font-size: 22px;
+      font-weight: 950;
+      letter-spacing: -0.07em;
+    }
+
+    .ll-brand-sub {
+      display: block;
+      margin-top: 5px;
+      color: var(--pink);
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+    }
+
+    .ll-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .ll-links a {
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .ll-links a::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -11px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--pink);
+      opacity: 0;
+      transform: translateX(-50%) translateY(6px);
+      transition: 0.25s ease;
+    }
+
+    .ll-links a:hover {
+      color: var(--pink);
+    }
+
+    .ll-links a:hover::before {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .ll-nav-btn {
+      padding: 12px 17px;
+      color: var(--white) !important;
+      background: var(--navy);
+      border-radius: 999px;
+      box-shadow: 0 12px 28px rgba(29, 43, 95, 0.22);
+    }
+
+    .ll-nav-btn::before {
+      display: none;
+    }
+
+    .ll-nav-btn:hover {
+      background: var(--pink);
+      color: var(--white) !important;
+    }
+
+    /* HERO */
+
+    .ll-hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 82% 26%, rgba(233, 30, 143, 0.42), transparent 23%),
+        radial-gradient(circle at 20% 16%, rgba(73, 91, 180, 0.55), transparent 30%),
+        linear-gradient(135deg, #050817 0%, #101b46 45%, #29104e 100%);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .ll-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 54px 54px;
+      opacity: 0.7;
+      animation: gridDrift 16s linear infinite;
+      mask-image: linear-gradient(to bottom, black 0%, black 55%, transparent 100%);
+      z-index: -3;
+    }
+
+    @keyframes gridDrift {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+
+      to {
+        transform: translate3d(-54px, 54px, 0);
+      }
+    }
+
+    .ll-hero::after {
+      content: "LYNX";
+      position: absolute;
+      right: -44px;
+      bottom: -58px;
+      color: rgba(255, 255, 255, 0.045);
+      font-size: clamp(130px, 25vw, 390px);
+      font-weight: 950;
+      line-height: 0.8;
+      letter-spacing: -0.12em;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .ll-noise {
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255,255,255,0.02) 0,
+          rgba(255,255,255,0.02) 1px,
+          transparent 1px,
+          transparent 5px
+        );
+      mix-blend-mode: overlay;
+      opacity: 0.8;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .ll-scan {
+      position: absolute;
+      left: -15%;
+      top: 0;
+      width: 26%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 78, 176, 0.16), transparent);
+      transform: skewX(-16deg);
+      animation: scanMove 5.8s ease-in-out infinite;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    @keyframes scanMove {
+      0% {
+        left: -35%;
+        opacity: 0;
+      }
+
+      18% {
+        opacity: 1;
+      }
+
+      62% {
+        opacity: 0.8;
+      }
+
+      100% {
+        left: 115%;
+        opacity: 0;
+      }
+    }
+
+    .ll-hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 0.92fr;
+      align-items: center;
+      gap: 56px;
+      padding: 150px 0 92px;
+    }
+
+    .ll-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      color: #ffd5ed;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+    }
+
+    .ll-kicker::before {
+      content: "";
+      width: 44px;
+      height: 2px;
+      background: var(--pink);
+      box-shadow: 0 0 18px var(--glow);
+    }
+
+    .ll-hero-title {
+      max-width: 760px;
+      color: var(--white);
+      font-size: clamp(52px, 8.2vw, 116px);
+      line-height: 0.82;
+      letter-spacing: -0.09em;
+      font-weight: 950;
+    }
+
+    .ll-hero-title span {
+      color: var(--pink-2);
+      text-shadow: 0 0 34px rgba(233, 30, 143, 0.42);
+    }
+
+    .ll-hero-copy {
+      max-width: 560px;
+      margin-top: 24px;
+      color: rgba(255,255,255,0.76);
+      font-size: clamp(16px, 1.45vw, 20px);
+      line-height: 1.45;
+      font-weight: 650;
+    }
+
+    .ll-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .ll-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .ll-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -90%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
+      transform: skewX(-18deg);
+      transition: 0.5s ease;
+    }
+
+    .ll-btn:hover::after {
+      left: 130%;
+    }
+
+    .ll-btn-primary {
+      color: var(--white) !important;
+      background: var(--pink);
+      box-shadow: 0 18px 40px rgba(233, 30, 143, 0.36);
+    }
+
+    .ll-btn-primary:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 26px 56px rgba(233, 30, 143, 0.52);
+    }
+
+    .ll-btn-ghost {
+      color: var(--white) !important;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.22);
+      backdrop-filter: blur(10px);
+    }
+
+    .ll-btn-ghost:hover {
+      transform: translateY(-4px);
+      background: rgba(255,255,255,0.13);
+    }
+
+    /* LYNX DEVICE */
+
+    .ll-lynx-stage {
+      position: relative;
+      min-height: 560px;
+    }
+
+    .ll-lynx-stage::before {
+      content: "";
+      position: absolute;
+      inset: 8%;
+      border-radius: 50%;
+      background:
+        conic-gradient(from 80deg, transparent, rgba(233, 30, 143, 0.45), transparent 34%, rgba(255,255,255,0.18), transparent 68%);
+      filter: blur(1px);
+      animation: orbitSweep 9s linear infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes orbitSweep {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .ll-lynx-ring {
+      position: absolute;
+      inset: 6%;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.16);
+      animation: lynxSlide 4.6s ease-in-out infinite;
+    }
+
+    .ll-lynx-ring:nth-child(2) {
+      inset: 14%;
+      animation-delay: -1.4s;
+      opacity: 0.7;
+    }
+
+    .ll-lynx-ring:nth-child(3) {
+      inset: 22%;
+      animation-delay: -2.6s;
+      opacity: 0.45;
+    }
+
+    @keyframes lynxSlide {
+      0%, 100% {
+        transform: translateX(0) translateY(0) scale(1);
+      }
+
+      30% {
+        transform: translateX(10px) translateY(-6px) scale(1.015);
+      }
+
+      62% {
+        transform: translateX(-8px) translateY(5px) scale(0.99);
+      }
+    }
+
+    .ll-lynx-core {
+      position: absolute;
+      inset: 17%;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 22%, rgba(255,255,255,0.17), transparent 28%),
+        linear-gradient(145deg, rgba(255,255,255,0.15), rgba(255,255,255,0.045));
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow:
+        inset 0 0 56px rgba(255,255,255,0.055),
+        0 44px 100px rgba(0,0,0,0.34);
+      animation: catFloat 4.8s ease-in-out infinite;
+      overflow: hidden;
+    }
+
+    @keyframes catFloat {
+      0%, 100% {
+        transform: translate3d(0, 0, 0);
+      }
+
+      50% {
+        transform: translate3d(0, -14px, 0);
+      }
+    }
+
+    .ll-lynx-core img {
+      width: 82%;
+      height: auto;
+      border-radius: 50%;
+      filter: drop-shadow(0 22px 38px rgba(0,0,0,0.28));
+    }
+
+    .ll-node {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 14px;
+      border-radius: 999px;
+      color: rgba(255,255,255,0.9);
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(14px);
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 0 18px 35px rgba(0,0,0,0.16);
+      animation: nodeDrift 4s ease-in-out infinite;
+    }
+
+    .ll-node::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 0 7px rgba(233, 30, 143, 0.17), 0 0 24px rgba(233, 30, 143, 0.8);
+    }
+
+    @keyframes nodeDrift {
+      0%, 100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-9px);
+      }
+    }
+
+    .ll-node-1 {
+      top: 89px;
+      right: 22px;
+    }
+
+    .ll-node-2 {
+      left: 0;
+      bottom: 172px;
+      animation-delay: -1.1s;
+    }
+
+    .ll-node-3 {
+      right: 36px;
+      bottom: 92px;
+      animation-delay: -2.1s;
+    }
+
+    .ll-claw {
+      position: absolute;
+      width: 160px;
+      height: 3px;
+      right: 2%;
+      top: 20%;
+      background: linear-gradient(90deg, transparent, rgba(255, 78, 176, 0.88), transparent);
+      transform: rotate(-22deg);
+      filter: drop-shadow(0 0 12px rgba(233,30,143,0.8));
+      animation: clawCut 3.8s ease-in-out infinite;
+    }
+
+    .ll-claw:nth-child(8) {
+      top: 25%;
+      right: 7%;
+      animation-delay: 0.1s;
+    }
+
+    .ll-claw:nth-child(9) {
+      top: 30%;
+      right: 12%;
+      animation-delay: 0.2s;
+    }
+
+    @keyframes clawCut {
+      0%, 70%, 100% {
+        opacity: 0;
+        transform: translateX(-40px) rotate(-22deg) scaleX(0.35);
+      }
+
+      15% {
+        opacity: 1;
+        transform: translateX(0) rotate(-22deg) scaleX(1);
+      }
+
+      34% {
+        opacity: 0;
+        transform: translateX(60px) rotate(-22deg) scaleX(0.5);
+      }
+    }
+
+    /* COMMON */
+
+    .ll-section {
+      position: relative;
+      padding: 120px 0;
+      background: var(--white);
+    }
+
+    .ll-section-soft {
+      background:
+        radial-gradient(circle at 0 0, rgba(233,30,143,0.09), transparent 26%),
+        linear-gradient(180deg, #fff, var(--ice));
+    }
+
+    .ll-section-head {
+      display: grid;
+      grid-template-columns: 1fr 0.72fr;
+      gap: 56px;
+      align-items: end;
+      margin-bottom: 62px;
+    }
+
+    .ll-eyebrow {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      color: var(--pink);
+      font-size: 12px;
+      font-weight: 950;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .ll-eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--pink);
+    }
+
+    .ll-section-title {
+      color: var(--navy);
+      font-size: clamp(42px, 6vw, 82px);
+      line-height: 0.88;
+      letter-spacing: -0.085em;
+      font-weight: 950;
+    }
+
+    .ll-section-note {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.5;
+      font-weight: 650;
+      max-width: 420px;
+    }
+
+    /* SERVICES */
+
+    .ll-services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+      background: var(--line);
+      gap: 1px;
+    }
+
+    .ll-service {
+      position: relative;
+      min-height: 260px;
+      padding: 34px;
+      background: rgba(255,255,255,0.88);
+      overflow: hidden;
+      transition: background 0.32s ease, transform 0.32s ease;
+    }
+
+    .ll-service::before {
+      content: attr(data-id);
+      position: absolute;
+      right: 24px;
+      bottom: 4px;
+      color: rgba(29,43,95,0.06);
+      font-size: 96px;
+      font-weight: 950;
+      line-height: 1;
+      letter-spacing: -0.09em;
+      transition: 0.32s ease;
+    }
+
+    .ll-service::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0%;
+      height: 4px;
+      background: var(--pink);
+      transition: 0.32s ease;
+      box-shadow: 0 0 20px rgba(233,30,143,0.55);
+    }
+
+    .ll-service:hover {
+      background: var(--navy);
+      transform: translateY(-8px);
+      z-index: 3;
+    }
+
+    .ll-service:hover::after {
+      width: 100%;
+    }
+
+    .ll-service:hover::before {
+      color: rgba(255,255,255,0.055);
+      transform: translateX(-10px);
+    }
+
+    .ll-service h3 {
+      position: relative;
+      z-index: 2;
+      color: var(--navy);
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: -0.045em;
+      font-weight: 950;
+      transition: 0.25s ease;
+    }
+
+    .ll-service p {
+      position: relative;
+      z-index: 2;
+      max-width: 390px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+      font-weight: 600;
+      transition: 0.25s ease;
+    }
+
+    .ll-tags {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .ll-tags span {
+      padding: 7px 10px;
+      border-radius: 999px;
+      color: var(--navy);
+      background: rgba(29,43,95,0.075);
+      font-size: 11px;
+      font-weight: 900;
+      transition: 0.25s ease;
+    }
+
+    .ll-service:hover h3,
+    .ll-service:hover p {
+      color: var(--white);
+    }
+
+    .ll-service:hover .ll-tags span {
+      color: var(--white);
+      background: rgba(255,255,255,0.12);
+    }
+
+    /* VISUAL RIBBON */
+
+    .ll-visual-ribbon {
+      position: relative;
+      padding: 122px 0;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(233,30,143,0.16), transparent 25%),
+        radial-gradient(circle at 78% 50%, rgba(233,30,143,0.22), transparent 24%),
+        linear-gradient(135deg, #070b21 0%, #17265a 100%);
+      color: var(--white);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .ll-visual-ribbon::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.4;
+      animation: gridDrift 18s linear infinite;
+      z-index: -2;
+    }
+
+    .ll-visual-ribbon::after {
+      content: "PROCURE • DEPLOY • SUPPORT";
+      position: absolute;
+      left: -22px;
+      bottom: -28px;
+      color: rgba(255,255,255,0.045);
+      font-size: clamp(70px, 11vw, 180px);
+      font-weight: 950;
+      letter-spacing: -0.09em;
+      line-height: 0.8;
+      white-space: nowrap;
+      z-index: -1;
+    }
+
+    .ll-visual-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 68px;
+      align-items: center;
+    }
+
+    .ll-visual-copy h2 {
+      max-width: 650px;
+      font-size: clamp(42px, 6.5vw, 92px);
+      line-height: 0.84;
+      letter-spacing: -0.085em;
+      font-weight: 950;
+    }
+
+    .ll-visual-copy h2 span {
+      color: var(--pink-2);
+    }
+
+    .ll-visual-copy p {
+      max-width: 520px;
+      margin-top: 22px;
+      color: rgba(255,255,255,0.74);
+      font-size: 17px;
+      line-height: 1.5;
+      font-weight: 650;
+    }
+
+    .ll-flow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 570px;
+      margin-top: 34px;
+    }
+
+    .ll-flow-step {
+      position: relative;
+      padding: 18px;
+      min-height: 122px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.14);
+      overflow: hidden;
+      transition: 0.28s ease;
+    }
+
+    .ll-flow-step::before {
+      content: attr(data-step);
+      position: absolute;
+      right: 12px;
+      bottom: -5px;
+      color: rgba(255,255,255,0.065);
+      font-size: 52px;
+      font-weight: 950;
+      line-height: 1;
+    }
+
+    .ll-flow-step:hover {
+      transform: translateY(-8px);
+      background: rgba(233,30,143,0.18);
+      border-color: rgba(255,78,176,0.42);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.24);
+    }
+
+    .ll-flow-step strong {
+      display: block;
+      color: var(--white);
+      font-size: 18px;
+      font-weight: 950;
+      letter-spacing: -0.04em;
+    }
+
+    .ll-flow-step span {
+      display: block;
+      margin-top: 8px;
+      color: rgba(255,255,255,0.66);
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 650;
+    }
+
+    .ll-tech-art {
+      position: relative;
+      min-height: 560px;
+    }
+
+    .ll-server-stack {
+      position: absolute;
+      left: 4%;
+      top: 4%;
+      width: 280px;
+      padding: 18px;
+      border-radius: 28px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 38px 80px rgba(0,0,0,0.24);
+      animation: techFloatA 5s ease-in-out infinite;
+    }
+
+    .ll-server-unit {
+      height: 54px;
+      margin-bottom: 12px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ll-server-unit:last-child {
+      margin-bottom: 0;
+    }
+
+    .ll-server-unit::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 18px rgba(233,30,143,0.8);
+      transform: translateY(-50%);
+    }
+
+    .ll-server-unit::after {
+      content: "";
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      width: 120px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      transform: translateY(-50%);
+    }
+
+    .ll-network-orb {
+      position: absolute;
+      right: 5%;
+      top: 12%;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.14);
+      background:
+        radial-gradient(circle at center, rgba(233,30,143,0.24), transparent 28%),
+        radial-gradient(circle at center, rgba(255,255,255,0.08), transparent 56%);
+      animation: techFloatB 6s ease-in-out infinite;
+    }
+
+    .ll-network-orb::before,
+    .ll-network-orb::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.13);
+    }
+
+    .ll-network-orb::before {
+      inset: 39px;
+    }
+
+    .ll-network-orb::after {
+      inset: 82px;
+    }
+
+    .ll-network-dot {
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 0 9px rgba(233,30,143,0.14), 0 0 24px rgba(233,30,143,0.8);
+    }
+
+    .ll-dot-1 {
+      left: 30px;
+      top: 78px;
+    }
+
+    .ll-dot-2 {
+      right: 46px;
+      top: 104px;
+    }
+
+    .ll-dot-3 {
+      left: 116px;
+      bottom: 42px;
+    }
+
+    .ll-device-outline {
+      position: absolute;
+      left: 30%;
+      bottom: 6%;
+      width: 305px;
+      height: 190px;
+      border-radius: 28px;
+      border: 2px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.055);
+      backdrop-filter: blur(10px);
+      animation: techFloatC 5.8s ease-in-out infinite;
+    }
+
+    .ll-device-outline::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -23px;
+      width: 106px;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      transform: translateX(-50%);
+    }
+
+    .ll-device-outline::after {
+      content: "";
+      position: absolute;
+      left: 30px;
+      top: 32px;
+      width: 170px;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pink), rgba(255,255,255,0.22));
+      box-shadow: 0 0 20px rgba(233,30,143,0.3);
+    }
+
+    .ll-device-screen-line {
+      position: absolute;
+      left: 30px;
+      width: 210px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.13);
+    }
+
+    .ll-device-screen-line:nth-child(1) {
+      top: 72px;
+    }
+
+    .ll-device-screen-line:nth-child(2) {
+      top: 98px;
+      width: 150px;
+    }
+
+    .ll-device-screen-line:nth-child(3) {
+      top: 124px;
+      width: 190px;
+    }
+
+    .ll-connector-line {
+      position: absolute;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255,78,176,0.85), transparent);
+      transform-origin: left center;
+      filter: drop-shadow(0 0 8px rgba(233,30,143,0.6));
+      animation: pulseLine 2.6s ease-in-out infinite;
+    }
+
+    .ll-line-1 {
+      left: 270px;
+      top: 155px;
+      width: 250px;
+      transform: rotate(15deg);
+    }
+
+    .ll-line-2 {
+      left: 270px;
+      top: 270px;
+      width: 245px;
+      transform: rotate(-18deg);
+      animation-delay: -0.8s;
+    }
+
+    .ll-line-3 {
+      left: 410px;
+      top: 360px;
+      width: 210px;
+      transform: rotate(-36deg);
+      animation-delay: -1.4s;
+    }
+
+    .ll-tech-label {
+      position: absolute;
+      padding: 10px 13px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.8);
+      font-size: 11px;
+      font-weight: 900;
+      backdrop-filter: blur(12px);
+      animation: nodeDrift 4s ease-in-out infinite;
+    }
+
+    .ll-label-1 {
+      left: 0;
+      top: 330px;
+    }
+
+    .ll-label-2 {
+      right: 0;
+      bottom: 62px;
+      animation-delay: -1.1s;
+    }
+
+    .ll-label-3 {
+      right: 190px;
+      top: 0;
+      animation-delay: -2s;
+    }
+
+    @keyframes pulseLine {
+      0%, 100% {
+        opacity: 0.25;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes techFloatA {
+      0%, 100% {
+        transform: translateY(0) translateX(0);
+      }
+
+      50% {
+        transform: translateY(-14px) translateX(8px);
+      }
+    }
+
+    @keyframes techFloatB {
+      0%, 100% {
+        transform: translateY(0) translateX(0);
+      }
+
+      50% {
+        transform: translateY(16px) translateX(-10px);
+      }
+    }
+
+    @keyframes techFloatC {
+      0%, 100% {
+        transform: translateY(0) translateX(0);
+      }
+
+      50% {
+        transform: translateY(-9px) translateX(-9px);
+      }
+    }
+
+    /* THREE MOVES */
+
+    .ll-moves {
+      padding: 105px 0;
+      background: var(--white);
+    }
+
+    .ll-move-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ll-move {
+      padding: 38px 34px;
+      border-right: 1px solid var(--line);
+      transition: 0.25s ease;
+    }
+
+    .ll-move:last-child {
+      border-right: 0;
+    }
+
+    .ll-move strong {
+      display: block;
+      color: var(--navy);
+      font-size: 30px;
+      line-height: 0.95;
+      letter-spacing: -0.06em;
+      font-weight: 950;
+    }
+
+    .ll-move span {
+      display: block;
+      margin-top: 13px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+      font-weight: 650;
+    }
+
+    .ll-move:hover {
+      background: var(--navy);
+      transform: translateY(-8px);
+    }
+
+    .ll-move:hover strong,
+    .ll-move:hover span {
+      color: var(--white);
+    }
+
+    /* BRAND STRIKE */
+
+    .ll-brand-section {
+      background: var(--deep);
+      color: var(--white);
+      padding: 128px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ll-brand-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, rgba(233,30,143,0.2), transparent 38%),
+        radial-gradient(circle at 78% 40%, rgba(255,255,255,0.12), transparent 24%);
+      pointer-events: none;
+    }
+
+    .ll-brand-section::after {
+      content: "PRODUCTS • SERVICES • SUPPORT";
+      position: absolute;
+      left: -30px;
+      bottom: -20px;
+      color: rgba(255,255,255,0.04);
+      font-size: clamp(54px, 9vw, 150px);
+      font-weight: 950;
+      letter-spacing: -0.08em;
+      line-height: 0.9;
+      white-space: nowrap;
+    }
+
+    .ll-brand-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 0.76fr 1.24fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .ll-brand-orb {
+      position: relative;
+      aspect-ratio: 1;
+      width: min(100%, 430px);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 35% 24%, rgba(255,255,255,0.14), transparent 30%),
+        var(--navy);
+      box-shadow:
+        inset 0 0 70px rgba(255,255,255,0.05),
+        0 38px 90px rgba(0,0,0,0.34);
+      border: 1px solid rgba(255,255,255,0.14);
+      animation: orbProwl 4.8s ease-in-out infinite;
+      overflow: hidden;
+    }
+
+    @keyframes orbProwl {
+      0%, 100% {
+        transform: translateX(0);
+      }
+
+      45% {
+        transform: translateX(14px);
+      }
+
+      70% {
+        transform: translateX(-7px);
+      }
+    }
+
+    .ll-brand-orb::before,
+    .ll-brand-orb::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.13);
+      pointer-events: none;
+    }
+
+    .ll-brand-orb::before {
+      inset: -26px;
+    }
+
+    .ll-brand-orb::after {
+      inset: 36px;
+    }
+
+    .ll-brand-orb img {
+      width: 82%;
+      border-radius: 50%;
+      filter: drop-shadow(0 25px 45px rgba(0,0,0,0.28));
+    }
+
+    .ll-brand-copy h2 {
+      max-width: 720px;
+      color: var(--white);
+      font-size: clamp(42px, 6.5vw, 88px);
+      line-height: 0.86;
+      letter-spacing: -0.085em;
+      font-weight: 950;
+    }
+
+    .ll-brand-copy h2 span {
+      color: var(--pink-2);
+    }
+
+    .ll-brand-copy p {
+      max-width: 570px;
+      margin-top: 24px;
+      color: rgba(255,255,255,0.72);
+      font-size: 17px;
+      line-height: 1.5;
+      font-weight: 650;
+    }
+
+    .ll-brand-points {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 38px;
+    }
+
+    .ll-brand-point {
+      border-top: 2px solid var(--pink);
+      padding-top: 16px;
+    }
+
+    .ll-brand-point strong {
+      display: block;
+      color: var(--white);
+      font-size: 24px;
+      font-weight: 950;
+      letter-spacing: -0.06em;
+    }
+
+    .ll-brand-point span {
+      display: block;
+      margin-top: 6px;
+      color: rgba(255,255,255,0.62);
+      font-size: 12px;
+      line-height: 1.45;
+      font-weight: 650;
+    }
+
+    /* PRODUCT COVERAGE */
+
+    .ll-coverage {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+      background: var(--line);
+      gap: 1px;
+    }
+
+    .ll-coverage-group {
+      min-height: 250px;
+      padding: 32px;
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+      transition: 0.28s ease;
+    }
+
+    .ll-coverage-group::after {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      right: -78px;
+      bottom: -78px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(233,30,143,0.12), transparent 70%);
+      transition: 0.28s ease;
+    }
+
+    .ll-coverage-group:hover {
+      background: var(--navy);
+      transform: translateY(-8px);
+      z-index: 5;
+    }
+
+    .ll-coverage-group:hover::after {
+      right: -30px;
+      bottom: -30px;
+      background: radial-gradient(circle, rgba(255,78,176,0.22), transparent 70%);
+    }
+
+    .ll-coverage-icon {
+      width: 54px;
+      height: 54px;
+      margin-bottom: 22px;
+      color: var(--pink);
+    }
+
+    .ll-coverage-icon svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .ll-coverage-group h3 {
+      position: relative;
+      z-index: 2;
+      color: var(--navy);
+      font-size: 25px;
+      line-height: 0.96;
+      letter-spacing: -0.055em;
+      font-weight: 950;
+      transition: 0.25s ease;
+    }
+
+    .ll-coverage-group p {
+      position: relative;
+      z-index: 2;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+      font-weight: 650;
+      transition: 0.25s ease;
+    }
+
+    .ll-coverage-list {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+
+    .ll-coverage-list span {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(29,43,95,0.075);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 900;
+      transition: 0.25s ease;
+    }
+
+    .ll-coverage-group:hover .ll-coverage-icon,
+    .ll-coverage-group:hover h3,
+    .ll-coverage-group:hover p {
+      color: var(--white);
+    }
+
+    .ll-coverage-group:hover .ll-coverage-list span {
+      color: var(--white);
+      background: rgba(255,255,255,0.13);
+    }
+
+    /* INDUSTRIES */
+
+    .ll-industries {
+      position: relative;
+      padding: 104px 0;
+      color: var(--white);
+      background:
+        linear-gradient(135deg, var(--navy) 0%, #121b43 100%);
+      overflow: hidden;
+    }
+
+    .ll-industries::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      right: -180px;
+      top: -220px;
+      background: radial-gradient(circle, rgba(233,30,143,0.28), transparent 65%);
+    }
+
+    .ll-industries-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 58px;
+      align-items: center;
+    }
+
+    .ll-industries h2 {
+      color: var(--white);
+      font-size: clamp(42px, 6vw, 84px);
+      line-height: 0.85;
+      letter-spacing: -0.08em;
+      font-weight: 950;
+    }
+
+    .ll-industries h2 span {
+      color: var(--pink-2);
+    }
+
+    .ll-sector-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .ll-sector-list span {
+      padding: 13px 16px;
+      border-radius: 999px;
+      color: rgba(255,255,255,0.88);
+      background: rgba(255,255,255,0.075);
+      border: 1px solid rgba(255,255,255,0.16);
+      font-size: 13px;
+      font-weight: 900;
+      transition: 0.24s ease;
+    }
+
+    .ll-sector-list span:hover {
+      color: var(--white);
+      background: var(--pink);
+      transform: translateY(-5px) translateX(4px);
+      box-shadow: 0 14px 30px rgba(233,30,143,0.35);
+    }
+
+    /* ABOUT */
+
+    .ll-about {
+      display: grid;
+      grid-template-columns: 1fr 0.94fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .ll-about h2 {
+      color: var(--navy);
+      font-size: clamp(42px, 6vw, 84px);
+      line-height: 0.86;
+      letter-spacing: -0.085em;
+      font-weight: 950;
+    }
+
+    .ll-about p {
+      max-width: 620px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.55;
+      font-weight: 650;
+    }
+
+    .ll-scratch {
+      margin-top: 34px;
+      width: 170px;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--navy), var(--pink));
+      box-shadow: 0 0 20px rgba(233,30,143,0.22);
+    }
+
+    .ll-about-side {
+      position: relative;
+      padding-left: 34px;
+      border-left: 3px solid var(--pink);
+    }
+
+    .ll-about-side::before {
+      content: "";
+      position: absolute;
+      left: -3px;
+      top: 0;
+      width: 3px;
+      height: 42%;
+      background: var(--navy);
+      animation: lineHunt 3.6s ease-in-out infinite;
+    }
+
+    @keyframes lineHunt {
+      0%, 100% {
+        top: 0;
+      }
+
+      50% {
+        top: 58%;
+      }
+    }
+
+    .ll-about-side strong {
+      display: block;
+      color: var(--navy);
+      font-size: 19px;
+      font-weight: 950;
+      letter-spacing: -0.035em;
+      margin-bottom: 10px;
+    }
+
+    .ll-about-side span {
+      display: block;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+      font-weight: 650;
+    }
+
+    .ll-about-gap {
+      height: 28px;
+    }
+
+    /* CONTACT */
+
+    .ll-contact {
+      position: relative;
+      padding: 116px 0;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 22% 28%, rgba(233,30,143,0.32), transparent 27%),
+        linear-gradient(135deg, #070b21, var(--navy));
+      overflow: hidden;
+    }
+
+    .ll-contact::after {
+      content: "QUOTE";
+      position: absolute;
+      right: -32px;
+      bottom: -36px;
+      color: rgba(255,255,255,0.055);
+      font-size: clamp(110px, 19vw, 290px);
+      font-weight: 950;
+      line-height: 0.8;
+      letter-spacing: -0.1em;
+      pointer-events: none;
+    }
+
+    .ll-contact-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 0.75fr;
+      gap: 58px;
+      align-items: center;
+    }
+
+    .ll-contact h2 {
+      max-width: 760px;
+      color: var(--white);
+      font-size: clamp(46px, 7vw, 92px);
+      line-height: 0.84;
+      letter-spacing: -0.085em;
+      font-weight: 950;
+    }
+
+    .ll-contact h2 span {
+      color: var(--pink-2);
+    }
+
+    .ll-contact p {
+      max-width: 430px;
+      margin-top: 22px;
+      color: rgba(255,255,255,0.72);
+      font-size: 17px;
+      line-height: 1.45;
+      font-weight: 650;
+    }
+
+    .ll-contact-info {
+      display: grid;
+      gap: 12px;
+      color: rgba(255,255,255,0.78);
+      font-size: 14px;
+      line-height: 1.5;
+      font-weight: 650;
+    }
+
+    .ll-contact-info span {
+      display: block;
+    }
+
+    .ll-contact-info strong {
+      color: var(--white);
+      font-weight: 950;
+    }
+
+    .ll-contact-actions {
+      margin-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* FOOTER */
+
+    .ll-footer {
+      background: #030613;
+      color: rgba(255,255,255,0.66);
+      padding: 30px 0;
+    }
+
+    .ll-footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .ll-footer strong {
+      color: var(--white);
+      font-weight: 950;
+    }
+
+    /* REVEAL ANIMATION */
+
+    .ll-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      animation: revealUp 0.75s ease forwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+
+    @keyframes revealUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1080px) {
+      .ll-services,
+      .ll-coverage {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .ll-links {
+        display: none;
+      }
+
+      .ll-hero-grid,
+      .ll-section-head,
+      .ll-brand-grid,
+      .ll-industries-inner,
+      .ll-about,
+      .ll-contact-inner,
+      .ll-visual-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ll-hero {
+        min-height: auto;
+      }
+
+      .ll-hero-grid {
+        padding-top: 130px;
+      }
+
+      .ll-lynx-stage {
+        min-height: 440px;
+        order: -1;
+      }
+
+      .ll-brand-points,
+      .ll-move-grid,
+      .ll-flow {
+        grid-template-columns: 1fr;
+      }
+
+      .ll-move {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .ll-move:last-child {
+        border-bottom: 0;
+      }
+
+      .ll-tech-art {
+        min-height: 520px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .ll-wrap {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .ll-nav {
+        min-height: 68px;
+      }
+
+      .ll-brand-icon {
+        width: 34px;
+        height: 34px;
+      }
+
+      .ll-brand-name {
+        font-size: 19px;
+      }
+
+      .ll-brand-sub {
+        font-size: 8px;
+      }
+
+      .ll-hero-grid {
+        padding: 112px 0 70px;
+      }
+
+      .ll-hero-title {
+        font-size: clamp(48px, 17vw, 82px);
+      }
+
+      .ll-actions,
+      .ll-contact-actions {
+        width: 100%;
+      }
+
+      .ll-btn {
+        width: 100%;
+      }
+
+      .ll-lynx-stage {
+        min-height: 330px;
+      }
+
+      .ll-node,
+      .ll-claw {
+        display: none;
+      }
+
+      .ll-section,
+      .ll-brand-section,
+      .ll-contact,
+      .ll-moves,
+      .ll-visual-ribbon {
+        padding: 78px 0;
+      }
+
+      .ll-services,
+      .ll-coverage {
+        grid-template-columns: 1fr;
+      }
+
+      .ll-service,
+      .ll-coverage-group {
+        min-height: 220px;
+        padding: 28px;
+      }
+
+      .ll-industries {
+        padding: 76px 0;
+      }
+
+      .ll-footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .ll-tech-art {
+        min-height: 440px;
+      }
+
+      .ll-server-stack {
+        width: 220px;
+        left: 0;
+      }
+
+      .ll-network-orb {
+        width: 210px;
+        height: 210px;
+        right: 0;
+      }
+
+      .ll-device-outline {
+        width: 220px;
+        height: 140px;
+        left: 16%;
+      }
+
+      .ll-device-screen-line {
+        width: 150px;
+      }
+
+      .ll-line-1,
+      .ll-line-2,
+      .ll-line-3,
+      .ll-label-1,
+      .ll-label-2,
+      .ll-label-3 {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="ll-page">
+
+    <header class="ll-header">
+      <div class="ll-wrap ll-nav">
+        <a href="#home" class="ll-brand">
+          <img src="assets/lynxlogic-icon.png" alt="LynxLogic Technologies" class="ll-brand-icon">
+          <span class="ll-brand-text">
+            <span class="ll-brand-name">LynxLogic</span>
+            <span class="ll-brand-sub">Technologies</span>
+          </span>
+        </a>
+
+        <nav class="ll-links">
+          <a href="#home">Home</a>
+          <a href="#solutions">Products</a>
+          <a href="#services">Services</a>
+          <a href="#coverage">Coverage</a>
+          <a href="#about">About</a>
+          <a href="#contact" class="ll-nav-btn">Request Quote</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+
+      <section class="ll-hero" id="home">
+        <div class="ll-noise"></div>
+        <div class="ll-scan"></div>
+
+        <div class="ll-wrap ll-hero-grid">
+          <div class="ll-reveal">
+            <div class="ll-kicker">LynxLogic Technologies</div>
+
+            <h1 class="ll-hero-title">
+              Hunt the gap. <span>Build the system.</span>
+            </h1>
+
+            <p class="ll-hero-copy">
+              Enterprise IT products and services for businesses, agencies, and teams that need reliable systems.
+            </p>
+
+            <div class="ll-actions">
+              <a href="#contact" class="ll-btn ll-btn-primary">Request a Quote</a>
+              <a href="#solutions" class="ll-btn ll-btn-ghost">See Products</a>
+            </div>
+          </div>
+
+          <div class="ll-lynx-stage">
+            <div class="ll-lynx-ring"></div>
+            <div class="ll-lynx-ring"></div>
+            <div class="ll-lynx-ring"></div>
+
+            <div class="ll-lynx-core">
+              <img src="assets/lynxlogic-icon.png" alt="LynxLogic Icon">
+            </div>
+
+            <div class="ll-node ll-node-1">Products</div>
+            <div class="ll-node ll-node-2">Services</div>
+            <div class="ll-node ll-node-3">Support</div>
+
+            <div class="ll-claw"></div>
+            <div class="ll-claw"></div>
+            <div class="ll-claw"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ll-section ll-section-soft" id="solutions">
+        <div class="ll-wrap">
+          <div class="ll-section-head ll-reveal">
+            <div>
+              <div class="ll-eyebrow">Product Line</div>
+              <h2 class="ll-section-title">The stack. Covered.</h2>
+            </div>
+          </div>
+
+          <div class="ll-services">
+            <article class="ll-service ll-reveal" data-id="01">
+              <h3>Client Devices</h3>
+              <p>PCs, notebooks, tablets, phones, and workstations.</p>
+              <div class="ll-tags">
+                <span>Acer</span>
+                <span>Apple</span>
+                <span>Dell</span>
+                <span>HP</span>
+                <span>Lenovo</span>
+              </div>
+            </article>
+
+            <article class="ll-service ll-reveal" data-id="02">
+              <h3>Imaging & Printing</h3>
+              <p>Printers, scanners, projectors, and office output devices.</p>
+              <div class="ll-tags">
+                <span>Epson</span>
+                <span>HP</span>
+                <span>BenQ</span>
+                <span>Samsung</span>
+                <span>Fuji Xerox</span>
+              </div>
+            </article>
+
+            <article class="ll-service ll-reveal" data-id="03">
+              <h3>Servers & Storage</h3>
+              <p>Servers, NAS, SAN, flash storage, and enterprise drives.</p>
+              <div class="ll-tags">
+                <span>Dell</span>
+                <span>IBM</span>
+                <span>HPE</span>
+                <span>Synology</span>
+                <span>SanDisk</span>
+              </div>
+            </article>
+
+            <article class="ll-service ll-reveal" data-id="04">
+              <h3>Network Devices</h3>
+              <p>Switches, routers, APs, and load balancers.</p>
+              <div class="ll-tags">
+                <span>D-Link</span>
+                <span>TP-Link</span>
+                <span>Netgear</span>
+                <span>Ruckus</span>
+                <span>HPE</span>
+              </div>
+            </article>
+
+            <article class="ll-service ll-reveal" data-id="05">
+              <h3>OS & Applications</h3>
+              <p>Operating systems, application servers, and middleware.</p>
+              <div class="ll-tags">
+                <span>Microsoft</span>
+                <span>Windows</span>
+                <span>Linux</span>
+                <span>SQL Server</span>
+                <span>Exchange</span>
+              </div>
+            </article>
+
+            <article class="ll-service ll-reveal" data-id="06">
+              <h3>Data Protection</h3>
+              <p>Backup software, high availability, and anti-malware.</p>
+              <div class="ll-tags">
+                <span>McAfee</span>
+                <span>Arcserve</span>
+                <span>AVG</span>
+                <span>Symantec</span>
+                <span>KEMP</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="ll-visual-ribbon">
+        <div class="ll-wrap ll-visual-grid">
+          <div class="ll-visual-copy ll-reveal">
+            <div class="ll-eyebrow">IT Infrastructure</div>
+            <h2>Procure. <span>Deploy.</span></h2>
+            <p>
+              LynxLogic covers the practical chain: devices, servers, networks, software, protection, service, and support.
+            </p>
+
+            <div class="ll-flow">
+              <div class="ll-flow-step" data-step="01">
+                <strong>Source</strong>
+                <span>Match the product line to the requirement.</span>
+              </div>
+
+              <div class="ll-flow-step" data-step="02">
+                <strong>Implement</strong>
+                <span>Deploy, rehabilitate, repair, and maintain.</span>
+              </div>
+
+              <div class="ll-flow-step" data-step="03">
+                <strong>Support</strong>
+                <span>Advise, troubleshoot, and keep systems usable.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ll-tech-art ll-reveal">
+            <div class="ll-server-stack">
+              <div class="ll-server-unit"></div>
+              <div class="ll-server-unit"></div>
+              <div class="ll-server-unit"></div>
+              <div class="ll-server-unit"></div>
+            </div>
+
+            <div class="ll-network-orb">
+              <div class="ll-network-dot ll-dot-1"></div>
+              <div class="ll-network-dot ll-dot-2"></div>
+              <div class="ll-network-dot ll-dot-3"></div>
+            </div>
+
+            <div class="ll-device-outline">
+              <div class="ll-device-screen-line"></div>
+              <div class="ll-device-screen-line"></div>
+              <div class="ll-device-screen-line"></div>
+            </div>
+
+            <div class="ll-connector-line ll-line-1"></div>
+            <div class="ll-connector-line ll-line-2"></div>
+            <div class="ll-connector-line ll-line-3"></div>
+
+            <div class="ll-tech-label ll-label-1">Client Devices</div>
+            <div class="ll-tech-label ll-label-2">Data Protection</div>
+            <div class="ll-tech-label ll-label-3">Servers & Storage</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ll-moves" id="services">
+        <div class="ll-wrap">
+          <div class="ll-section-head ll-reveal">
+            <div>
+              <div class="ll-eyebrow">Services</div>
+              <h2 class="ll-section-title">Supply. Fix. Support.</h2>
+            </div>
+          </div>
+
+          <div class="ll-move-grid ll-reveal">
+            <div class="ll-move">
+              <strong>Product supply.</strong>
+              <span>Good and reliable IT products for business operations.</span>
+            </div>
+
+            <div class="ll-move">
+              <strong>Technical service.</strong>
+              <span>Implementation, rehabilitation, repairs, and maintenance.</span>
+            </div>
+
+            <div class="ll-move">
+              <strong>IT support.</strong>
+              <span>Advice and assistance for support issues and infrastructure needs.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ll-brand-section">
+        <div class="ll-wrap ll-brand-grid">
+          <div class="ll-brand-orb ll-reveal">
+            <img src="assets/lynxlogic-icon.png" alt="LynxLogic Mark">
+          </div>
+
+          <div class="ll-brand-copy ll-reveal">
+            <h2>Sharp eyes. <span>Clean execution.</span></h2>
+
+            <p>
+              The lynx is the cue: precise, quiet, and fast when infrastructure matters.
+            </p>
+
+            <div class="ll-brand-points">
+              <div class="ll-brand-point">
+                <strong>See</strong>
+                <span>Spot the need.</span>
+              </div>
+
+              <div class="ll-brand-point">
+                <strong>Source</strong>
+                <span>Match the stack.</span>
+              </div>
+
+              <div class="ll-brand-point">
+                <strong>Support</strong>
+                <span>Keep it running.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ll-section" id="coverage">
+        <div class="ll-wrap">
+          <div class="ll-section-head ll-reveal">
+            <div>
+              <div class="ll-eyebrow">Product Coverage</div>
+              <h2 class="ll-section-title">Lorem.Ipsum</h2>
+            </div>
+          </div>
+
+          <div class="ll-coverage">
+
+            <article class="ll-coverage-group ll-reveal">
+              <div class="ll-coverage-icon">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <rect x="10" y="14" width="44" height="30" rx="4" stroke="currentColor" stroke-width="4"/>
+                  <path d="M24 52h16M32 44v8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3>Client Devices</h3>
+              <p>Computers, notebooks, tablets, phones, and workstations.</p>
+              <div class="ll-coverage-list">
+                <span>Acer</span>
+                <span>Apple</span>
+                <span>ASUS</span>
+                <span>Dell</span>
+                <span>HP</span>
+                <span>Lenovo</span>
+              </div>
+            </article>
+
+            <article class="ll-coverage-group ll-reveal">
+              <div class="ll-coverage-icon">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <rect x="12" y="10" width="40" height="44" rx="4" stroke="currentColor" stroke-width="4"/>
+                  <path d="M20 22h24M20 32h24M20 42h12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3>Imaging & Printing</h3>
+              <p>Printers, scanners, projectors, and display equipment.</p>
+              <div class="ll-coverage-list">
+                <span>BenQ</span>
+                <span>Epson</span>
+                <span>HP</span>
+                <span>Samsung</span>
+                <span>Fuji Xerox</span>
+                <span>InFocus</span>
+              </div>
+            </article>
+
+            <article class="ll-coverage-group ll-reveal">
+              <div class="ll-coverage-icon">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <rect x="10" y="12" width="44" height="10" rx="3" stroke="currentColor" stroke-width="4"/>
+                  <rect x="10" y="27" width="44" height="10" rx="3" stroke="currentColor" stroke-width="4"/>
+                  <rect x="10" y="42" width="44" height="10" rx="3" stroke="currentColor" stroke-width="4"/>
+                  <circle cx="18" cy="17" r="1.8" fill="currentColor"/>
+                  <circle cx="18" cy="32" r="1.8" fill="currentColor"/>
+                  <circle cx="18" cy="47" r="1.8" fill="currentColor"/>
+                </svg>
+              </div>
+              <h3>Servers & Storage</h3>
+              <p>Servers, NAS, SAN, flash storage, and enterprise drives.</p>
+              <div class="ll-coverage-list">
+                <span>Dell</span>
+                <span>HPE</span>
+                <span>IBM</span>
+                <span>Synology</span>
+                <span>SanDisk</span>
+                <span>Seagate</span>
+                <span>QNAP</span>
+              </div>
+            </article>
+
+            <article class="ll-coverage-group ll-reveal">
+              <div class="ll-coverage-icon">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="18" r="7" stroke="currentColor" stroke-width="4"/>
+                  <circle cx="18" cy="46" r="7" stroke="currentColor" stroke-width="4"/>
+                  <circle cx="46" cy="46" r="7" stroke="currentColor" stroke-width="4"/>
+                  <path d="M29 24L21 40M35 24l8 16M25 46h14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3>Network Devices</h3>
+              <p>Switches, routers, APs, and load balancers.</p>
+              <div class="ll-coverage-list">
+                <span>D-Link</span>
+                <span>TP-Link</span>
+                <span>Netgear</span>
+                <span>Ruckus</span>
+                <span>HPE</span>
+                <span>Mushroom</span>
+              </div>
+            </article>
+
+            <article class="ll-coverage-group ll-reveal">
+              <div class="ll-coverage-icon">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M14 18a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H20a6 6 0 0 1-6-6V18z" stroke="currentColor" stroke-width="4"/>
+                  <path d="M22 24h20M22 32h13M22 40h17" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3>OS & Applications</h3>
+              <p>Operating systems, application servers, and middleware.</p>
+              <div class="ll-coverage-list">
+                <span>Microsoft</span>
+                <span>Windows</span>
+                <span>Linux</span>
+                <span>Ubuntu</span>
+                <span>SQL Server</span>
+                <span>Exchange</span>
+                <span>SharePoint</span>
+              </div>
+            </article>
+
+            <article class="ll-coverage-group ll-reveal">
+              <div class="ll-coverage-icon">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path d="M32 8l20 8v15c0 13-8.5 22-20 25-11.5-3-20-12-20-25V16l20-8z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M23 32l6 6 13-15" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3>Data Protection</h3>
+              <p>Backup software, high availability, and anti-malware.</p>
+              <div class="ll-coverage-list">
+                <span>McAfee</span>
+                <span>Arcserve</span>
+                <span>AVG</span>
+                <span>Symantec</span>
+                <span>eScan</span>
+                <span>KEMP</span>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <section class="ll-industries">
+        <div class="ll-wrap ll-industries-inner">
+          <h2 class="ll-reveal">
+            Built for serious <span>buyers.</span>
+          </h2>
+
+          <div class="ll-sector-list ll-reveal">
+            <span>Government Offices</span>
+            <span>Corporate Teams</span>
+            <span>IT Departments</span>
+            <span>Procurement Teams</span>
+            <span>Operations Teams</span>
+            <span>Schools</span>
+            <span>Healthcare</span>
+            <span>SMEs</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="ll-section ll-section-soft" id="about">
+        <div class="ll-wrap ll-about">
+          <div class="ll-reveal">
+            <div class="ll-eyebrow">About LynxLogic</div>
+            <h2>Quiet work. Strong systems.</h2>
+
+            <p>
+              LynxLogic provides enterprise-grade IT products and services with focus on customer experience, product supply, implementation, maintenance, and deployment support.
+            </p>
+
+            <div class="ll-scratch"></div>
+          </div>
+
+          <div class="ll-about-side ll-reveal">
+            <strong>Vision</strong>
+            <span>
+              To be the preferred provider of innovative IT solutions and services in the Philippines.
+            </span>
+
+            <div class="ll-about-gap"></div>
+
+            <strong>Mission</strong>
+            <span>
+              Help clients focus on their core business through cost-efficient, reliable, and well-supported IT products and services.
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="ll-contact" id="contact">
+        <div class="ll-wrap ll-contact-inner">
+          <div class="ll-reveal">
+            <h2>Send the<span> spec.</span></h2>
+
+            <p>
+              Products, services, repairs, support, and IT advice.
+            </p>
+
+            <div class="ll-contact-actions">
+              <a href="mailto:lynxlogic@outlook.com" class="ll-btn ll-btn-primary">Email LynxLogic</a>
+              <a href="tel:09274006532" class="ll-btn ll-btn-ghost">Call Mobile</a>
+            </div>
+          </div>
+
+          <div class="ll-contact-info ll-reveal">
+            <span><strong>Email</strong><br>lynxlogic@outlook.com</span>
+            <span><strong>Landline</strong><br>5138259, 2424213</span>
+            <span><strong>Mobile</strong><br>09274006532</span>
+            <span><strong>Address</strong><br>Rm. 417 Ablaza Building, 117 E. Rodriguez Sr. Ave., Brgy. Tatalon, Quezon City</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="ll-footer">
+      <div class="ll-wrap ll-footer-inner">
+        <div><strong>LynxLogic Technologies</strong></div>
+        <div>Innovative • Collaborative • Resilient</div>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>
